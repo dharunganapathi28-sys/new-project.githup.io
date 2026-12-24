@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road Safety Awareness</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101d2b;
+    color: white;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #071321;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #ffcc00;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 15px 25px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    color: #ffcc00;
+    text-shadow: 0 4px 15px #ff8800;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-top: 15px;
+    color: #dce6ef;
+}
+
+.scene {
+    height: 430px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#79c9ef 0%, #d8eff8 58%, #5caa55 58%);
+    perspective: 700px;
+}
+
+.sun {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #ffdc45;
+    top: 35px;
+    right: 12%;
+    box-shadow: 0 0 50px #ffdc45;
+}
+
+.cloud {
+    position: absolute;
+    top: 55px;
+    left: 15%;
+    font-size: 65px;
+    animation: cloud 12s linear infinite;
+}
+
+@keyframes cloud {
+    from { transform: translateX(-100px); }
+    to { transform: translateX(900px); }
+}
+
+.road {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 180px;
+    background: #30343b;
+    transform: perspective(400px) rotateX(8deg);
+    transform-origin: bottom;
+}
+
+.road::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    height: 7px;
+    background: repeating-linear-gradient(
+        90deg, white 0 65px, transparent 65px 115px
+    );
+    animation: roadmove 1s linear infinite;
+}
+
+@keyframes roadmove {
+    to { background-position: -115px 0; }
+}
+
+.car {
+    position: absolute;
+    bottom: 105px;
+    left: -180px;
+    width: 155px;
+    height: 65px;
+    animation: drive 7s linear infinite;
+    z-index: 5;
+}
+
+.car-body {
+    position: absolute;
+    width: 155px;
+    height: 38px;
+    bottom: 12px;
+    background: #ed2929;
+    border-radius: 18px 30px 8px 8px;
+    box-shadow: inset 0 -7px #a70c0c, 0 8px 12px #111;
+}
+
+.car-top {
+    position: absolute;
+    width: 85px;
+    height: 35px;
+    left: 35px;
+    top: 0;
+    background: #dceefa;
+    border: 5px solid #c51a1a;
+    border-radius: 35px 35px 0 0;
+}
+
+.wheel {
+    position: absolute;
+    bottom: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #111;
+    border: 6px solid #777;
+    animation: spin .5s linear infinite;
+}
+
+.wheel.one { left: 20px; }
+.wheel.two { right: 20px; }
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes drive {
+    from { left: -180px; }
+    to { left: 110%; }
+}
+
+.person {
+    position: absolute;
+    bottom: 110px;
+    left: 48%;
+    font-size: 65px;
+    z-index: 6;
+    animation: walk 1s ease-in-out infinite alternate;
+}
+
+@keyframes walk {
+    from { transform: translateY(0) rotate(-7deg); }
+    to { transform: translateY(-8px) rotate(7deg); }
+}
+
+.person2 {
+    left: 70%;
+    animation-delay: .4s;
+}
+
+.zebra {
+    position: absolute;
+    bottom: 0;
+    left: 40%;
+    width: 180px;
+    height: 65px;
+    background: repeating-linear-gradient(
+        90deg, white 0 18px, transparent 18px 35px
+    );
+    z-index: 2;
+}
+
+.traffic-light {
+    position: absolute;
+    right: 8%;
+    bottom: 180px;
+    width: 48px;
+    height: 110px;
+    background: #171717;
+    border-radius: 12px;
+    padding: 8px;
+    z-index: 7;
+}
+
+.light {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-bottom: 3px;
+}
+
+.red { background: red; box-shadow: 0 0 12px red; }
+.yellow { background: #555; }
+.green { background: #555; }
+
+.rules {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.rules h2 {
+    color: #ffcc00;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1c3045;
+    padding: 30px 20px;
+    border-radius: 18px;
+    border: 1px solid #42576b;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 30px #0008;
+}
+
+.card .icon {
+    font-size: 48px;
+}
+
+.card h3 {
+    color: #ffcc00;
+    margin: 15px 0;
+}
+
+.message {
+    background: #ffcc00;
+    color: #111;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.message h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #071321;
+    color: #bbb;
+}
+
+@media(max-width:600px) {
+    header { flex-direction: column; gap: 15px; }
+    nav a { margin: 0 7px; font-size: 13px; }
+    .scene { height: 350px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚦 ROAD SAFETY</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#rules">Safety Rules</a>
+        <a href="#message">Awareness</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>ROAD SAFETY AWARENESS</h1>
+    <p>Be Alert! Be Safe! Save Lives!</p>
+</section>
+
+<!-- Animated Road Scene -->
+
+<section class="scene">
+
+    <div class="sun"></div>
+    <div class="cloud">☁️</div>
+
+    <div class="traffic-light">
+        <div class="light red"></div>
+        <div class="light yellow"></div>
+        <div class="light green"></div>
+    </div>
+
+    <div class="road"></div>
+    <div class="zebra"></div>
+
+    <div class="person">🚶</div>
+    <div class="person person2">🚴</div>
+
+    <div class="car">
+        <div class="car-top"></div>
+        <div class="car-body"></div>
+        <div class="wheel one"></div>
+        <div class="wheel two"></div>
+    </div>
+
+</section>
+
+<section class="rules" id="rules">
+    <h2>IMPORTANT ROAD SAFETY RULES</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🪖</div>
+            <h3>Wear a Helmet</h3>
+            <p>Always wear a certified helmet while riding a two-wheeler.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚦</div>
+            <h3>Follow Signals</h3>
+            <p>Obey traffic signals and road signs at all times.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚸</div>
+            <h3>Use Zebra Crossing</h3>
+            <p>Cross roads only at designated pedestrian crossings.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📵</div>
+            <h3>Avoid Mobile Phones</h3>
+            <p>Never use a mobile phone while driving.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚗</div>
+            <h3>Wear Seat Belts</h3>
+            <p>Always wear seat belts while travelling in a car.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🐢</div>
+            <h3>Drive Slowly</h3>
+            <p>Maintain a safe speed and keep a safe distance.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="message" id="message">
+    <h2>YOUR SAFETY IS IN YOUR HANDS!</h2>
+    <p>Follow Traffic Rules Today. Have a Safer Tomorrow.</p>
+    <h2>🚦 STOP • LOOK • GO 🚸</h2>
+</section>
+
+<footer>
+    © 2026 Road Safety Awareness Project | Drive Safe, Save Lives ❤️
+</footer>
+
+</body>
+</html>
